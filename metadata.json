@@ -1,0 +1,6 @@
+{
+  "name": "ZY Antenna Lab",
+  "description": "Plataforma profesional offline de ingeniería, diseño, construcción, simulación y diagnóstico de antenas 4G/5G.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

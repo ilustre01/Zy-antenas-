@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">ZY Antenna Lab</string>
+    <string name="tagline">Engineering Beyond Signal</string>
+    <string name="offline_badge">Modo Offline · 100% Local</string>
+    <string name="error_invalid_frequency">Frecuencia fuera de rango válido (50 MHz – 6000 MHz).</string>
+    <string name="error_invalid_input">Verifique los parámetros ingresados.</string>
+</resources>

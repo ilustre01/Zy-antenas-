@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common USB-Serial / VNA / SDR / 4G-5G Modem Vendor IDs (FTDI, Silicon Labs CP210x, WCH CH340, Prolific, STM32 NanoVNA/TinySA, Quectel, Sierra) -->
+    <usb-device vendor-id="1027" />
+    <usb-device vendor-id="4292" />
+    <usb-device vendor-id="6790" />
+    <usb-device vendor-id="1659" />
+    <usb-device vendor-id="1155" />
+    <usb-device vendor-id="11388" />
+    <usb-device vendor-id="4522" />
+</resources>
