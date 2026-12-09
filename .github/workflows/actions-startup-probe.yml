@@ -1,6 +1,7 @@
 name: ZY Actions Startup Probe
 
 on:
+  workflow_dispatch:
   push:
     branches: [main]
 
