@@ -16,6 +16,9 @@ jobs:
     name: Compile Android APK
     runs-on: ubuntu-24.04
     timeout-minutes: 50
+    env:
+      ANDROID_HOME: /usr/local/lib/android/sdk
+      ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -26,10 +29,21 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Configure Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Locate preinstalled Android SDK
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          test -d "$ANDROID_HOME"
+          if [ -x "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" ]; then
+            echo "$ANDROID_HOME/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
+          elif command -v sdkmanager >/dev/null 2>&1; then
+            echo "sdkmanager is already on PATH"
+          else
+            echo "Android SDK command-line tools were not found on this runner."
+            exit 1
+          fi
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
 
-      - name: Install SDK platform and build tools
+      - name: Install required Android SDK components
         run: |
           yes | sdkmanager --licenses
           sdkmanager --install "platform-tools" "platforms;android-36" "build-tools;36.0.0"
@@ -50,16 +64,13 @@ jobs:
       - name: Make Gradle wrapper executable
         run: chmod +x ./gradlew
 
-      - name: Configure Gradle and cache
-        uses: gradle/actions/setup-gradle@v4
-
       - name: Check build toolchain
         run: |
           java -version
           ./gradlew --version
 
       - name: Build debug APK
-        run: ./gradlew --no-daemon --stacktrace assembleDebug
+        run: ./gradlew --no-daemon --stacktrace :app:assembleDebug
 
       - name: Verify APK exists
         run: |
